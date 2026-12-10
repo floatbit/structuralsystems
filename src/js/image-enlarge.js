@@ -33,7 +33,8 @@ export default class ImageEnlarge {
       }
     });
     document.addEventListener('keydown', event => {
-      if (document.querySelector('.panel-image').classList.contains('hidden') || event.target.closest('input, textarea, select, [contenteditable="true"], dialog')) return;
+      const panel = document.querySelector('.panel-image');
+      if (!panel || panel.classList.contains('hidden') || event.target.closest('input, textarea, select, [contenteditable="true"], dialog')) return;
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         event.preventDefault();
         this.navigate(event.key === 'ArrowRight' ? 1 : -1);
@@ -47,6 +48,32 @@ export default class ImageEnlarge {
     if (nextIndex < 0 || nextIndex >= this.gallery.length) return;
     this.imageIndex = nextIndex;
     this.enlargeImage(this.gallery[this.imageIndex], true);
+  }
+
+  ensureNavigation(panel) {
+    let navigation = panel.querySelector('.image-navigation');
+    // Older/cached page templates may not contain the newer navigation markup.
+    if (!navigation) {
+      navigation = document.createElement('nav');
+      navigation.className = 'image-navigation';
+      navigation.setAttribute('aria-label', 'Image navigation');
+      const caption = panel.querySelector('.caption');
+      if (caption) caption.parentElement.insertBefore(navigation, caption);
+      else (panel.querySelector('.payload') || panel).append(navigation);
+    }
+    for (const [attribute, label, arrow] of [
+      ['data-image-previous', 'Previous image', '←'],
+      ['data-image-next', 'Next image', '→'],
+    ]) {
+      if (navigation.querySelector(`[${attribute}]`)) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute(attribute, '');
+      button.setAttribute('aria-label', label);
+      button.textContent = arrow;
+      navigation.append(button);
+    }
+    return navigation;
   }
 
   enlargeImage(target, navigating = false) {
@@ -68,9 +95,10 @@ export default class ImageEnlarge {
         this.gallery.sort((a, b) => ordered.indexOf(a) - ordered.indexOf(b));
         this.imageIndex = this.gallery.indexOf(target);
       }
-      panelImage.querySelector('.image-navigation').hidden = this.gallery.length < 2;
-      panelImage.querySelector('[data-image-previous]').disabled = this.imageIndex <= 0;
-      panelImage.querySelector('[data-image-next]').disabled = this.imageIndex >= this.gallery.length - 1;
+      const navigation = this.ensureNavigation(panelImage);
+      navigation.hidden = this.gallery.length < 2;
+      navigation.querySelector('[data-image-previous]').disabled = this.imageIndex <= 0;
+      navigation.querySelector('[data-image-next]').disabled = this.imageIndex >= this.gallery.length - 1;
       const imgElement = target.querySelector('img');
       const captionElement = target.querySelector('.caption');
 
