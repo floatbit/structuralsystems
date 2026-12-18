@@ -107,13 +107,18 @@ export default class ImageEnlarge {
         const panelImageDiv = panelImage.querySelector('.image');
         
         if (panelImageDiv) {
-          panelImageDiv.classList.add('image-shrunken');
+          panelImageDiv.classList.remove('image-shrunken');
           panelImageDiv.style.backgroundImage = `url(${imageSrc})`;
           panelImageDiv.dataset.imageWidth = imgElement.naturalWidth || imgElement.width;
           panelImageDiv.dataset.imageHeight = imgElement.naturalHeight || imgElement.height;
-          setTimeout(() => {
-            panelImageDiv.classList.remove('image-shrunken');
-          }, 100);
+          this.imageChangeAnimation?.cancel();
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            this.imageChangeAnimation = panelImageDiv.animate([
+              { transform: 'scale(0.96)', offset: 0 },
+              { transform: 'scale(1.01)', offset: 0.7 },
+              { transform: 'scale(1)', offset: 1 },
+            ], { duration: 180, easing: 'ease-out' });
+          }
         }
       }
 
@@ -149,6 +154,7 @@ export default class ImageEnlarge {
       closeModal(panelImage).then(closed => {
         if (!closed) return;
         this.gallery = [];
+        this.imageChangeAnimation?.cancel();
         panelImage.querySelector('.image').style.backgroundImage = '';
         const caption = panelImage.querySelector('.caption');
         caption.innerHTML = '';

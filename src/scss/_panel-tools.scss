@@ -1,11 +1,11 @@
 .panel, .mobile-site-header {
   .panel-tools-logo {
     display: inline-block;
-    width: 280px;
+    width: 168px;
     max-width: 100%;
     img { display: block; width: 100%; height: auto; }
     @media (min-width: 768px) {
-      width: clamp(315px, 33vw, 420px);
+      width: clamp(189px, 19.8vw, 252px);
     }
   }
 }
@@ -195,7 +195,7 @@ html.light-mode {
 
 .mobile-site-header {
   .panel-tools-header { min-width: 0; padding-right: 20px; }
-  .panel-tools-logo { width: 280px; }
+  .panel-tools-logo { width: 168px; }
   [data-open-mobile-menu] { flex-shrink: 0; }
 }
 
@@ -213,7 +213,7 @@ html.light-mode {
   .modal-loading-image { display: block; width: 48px; height: 48px; }
 }
 
-.caption-editor-dialog {
+.caption-editor-dialog, .eyebrow-editor-dialog {
   width: min(760px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   overflow: auto;

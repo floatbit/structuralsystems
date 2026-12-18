@@ -31,9 +31,11 @@
             </span>
           </span></h5>
         <h1 class="mb-3 uppercase">
-          <?php if ($eyebrow):?>
-            <?php echo $eyebrow;?>
-          <?php endif;?>
+          <?php if (current_user_can('edit_post', get_the_ID())): ?>
+            <button type="button" class="eyebrow-edit-trigger" data-edit-eyebrow="<?php echo esc_attr(get_the_ID()); ?>" data-project-eyebrow="<?php echo esc_attr(get_the_ID()); ?>" data-eyebrow-value="<?php echo esc_attr($eyebrow ?: ''); ?>" aria-label="Edit eyebrow"><?php echo esc_html($eyebrow ?: 'Add eyebrow'); ?></button>
+          <?php elseif ($eyebrow): ?>
+            <span data-project-eyebrow="<?php echo esc_attr(get_the_ID()); ?>"><?php echo esc_html($eyebrow); ?></span>
+          <?php endif; ?>
 
         </h1>
         <?php
@@ -72,6 +74,7 @@
 <?php get_template_part('parts/panel-explore'); ?>
 
 <?php get_template_part('parts/panel-search'); ?>
+<?php get_template_part('parts/panel-favorites'); ?>
 
 <?php get_template_part('parts/panel-image'); ?>
 

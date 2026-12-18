@@ -15,9 +15,6 @@ $images = $args['images'];
                 <div class="swiper-slide image" style="--image-ratio: <?php echo esc_attr($ratio); ?>;" data-image-enlarge>
                     <button type="button" class="image-carousel-zoom" aria-label="<?php echo esc_attr('Enlarge image: ' . $label); ?>">
                         <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" width="<?php echo esc_attr($image['width']); ?>" height="<?php echo esc_attr($image['height']); ?>" loading="lazy" decoding="async">
-                        <?php if ($description): ?>
-                        <span class="ellipses" aria-hidden="true">&hellip;</span>
-                        <?php endif; ?>
                     </button>
                     <?php get_template_part('parts/image-caption', null, ['image_id' => $image['ID'], 'description' => $description]); ?>
                 </div>

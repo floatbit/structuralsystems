@@ -42,8 +42,8 @@ export default class Tracker {
           // mark favorited
           var favoritedPosts = JSON.parse(Cookies.get('favorited-posts'));
           if (favoritedPosts.includes(postId)) {
-            var favorite = document.querySelector('.add-favorite');
-            favorite.classList.add('is-favorited');
+            var favorite = document.querySelector('.panel-project:not(.hidden) .add-favorite');
+            favorite?.classList.add('is-favorited');
             console.log(favorite);
           }
           // refresh map
@@ -85,6 +85,7 @@ export default class Tracker {
   updateMap() {
     const viewedPosts = JSON.parse(Cookies.get('viewed-posts'));
     const favoritedPosts = JSON.parse(Cookies.get('favorited-posts'));
+    document.dispatchEvent(new CustomEvent('favorites-changed'));
     this.projects.forEach(project => {
       project.classList.remove('viewed', 'favorited');
       const postId = project.getAttribute('data-post-id');

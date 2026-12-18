@@ -1,3 +1,6 @@
+import Favorites from './favorites'
+import EyebrowEditor from './eyebrow-editor'
+import initVideoControls from './video-controls'
 import initHomeIntro from './home-intro'
 import CaptionEditor from './caption-editor'
 import $ from 'jquery'
@@ -20,6 +23,9 @@ import { initImageCarousels } from '@/image-carousel'
   new MobileProjects()
   new ImageEnlarge()
   new CaptionEditor()
+  new EyebrowEditor()
+  new Favorites()
+  initVideoControls()
   new MobileMenu()
   new Tracker()
   new SwitchLightMode()

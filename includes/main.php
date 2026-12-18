@@ -87,18 +87,7 @@ function handle_search_action() {
     echo '<ul class="search-projects">';
     while ($query->have_posts()) {
       $query->the_post();
-      echo '<li data-post-id="' . get_the_ID() . '"><a class="search-project" href="' . esc_url(get_the_permalink()) . '" data-post-id="' . get_the_ID() . '">';
-      $thumbnail = wp_get_attachment_image_src(get_post_thumbnail_id(), 'large');
-      $image_ratio = $thumbnail && $thumbnail[2] > 0 ? $thumbnail[1] / $thumbnail[2] : 1;
-      echo '<span class="search-project-thumbnail"><span class="search-project-image" style="--project-image-ratio:' . esc_attr($image_ratio) . '">' . get_the_post_thumbnail(get_the_ID(), 'large', array('alt' => '', 'sizes' => '(min-width: 1024px) 20vw, 50vw', 'loading' => 'lazy'));
-      echo '<span class="search-project-number">' . esc_html(get_field('box_number', get_the_ID())) . '</span></span></span>';
-      echo '<span class="search-project-title">';
-      $eyebrow = get_field('eyebrow', get_the_ID());
-      if ($eyebrow) {
-        echo '<span class="project-eyebrow">' . esc_html($eyebrow) . '</span>';
-      }
-      echo '<span><em>Inspired By</em> ' . esc_html(get_the_title()) . '</span>';
-      echo '</span></a></li>';
+      get_template_part('parts/project-result', null, ['project_id' => get_the_ID()]);
     }
     echo '</ul>';
   } else {

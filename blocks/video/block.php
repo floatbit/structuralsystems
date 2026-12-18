@@ -29,12 +29,16 @@ if ( ! empty( $block['align'] ) ) {
 <div id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $classes ); ?>">
     <div class="container">
         <?php $mp4 = get_field('mp4'); ?>
-        <?php $mp4_url = $mp4['url']; ?>
+        <?php $mp4_url = $mp4['url'] ?? ''; ?>
+        <?php if ($mp4_url): ?>
         <div class="video-container mb-4">
-            <video controls class="aspect-video">
-                <source src="<?php echo $mp4_url; ?>" type="video/mp4">
+            <video controls playsinline preload="metadata" class="aspect-video">
+                <source src="<?php echo esc_url($mp4_url); ?>" type="video/mp4">
             </video>
+            <button type="button" class="video-play-button" aria-label="Play video"><span class="video-play-icon" aria-hidden="true"></span></button>
+            <span class="video-play-status sr-only" role="status"></span>
         </div>
+        <?php endif; ?>
         <div class="caption">
             <?php the_field('caption'); ?>
         </div>

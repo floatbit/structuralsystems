@@ -20,7 +20,8 @@
             "library": "all",
             "min_size": "",
             "max_size": "",
-            "mime_types": ""
+            "mime_types": "mp4",
+            "allow_in_bindings": 1
         },
         {
             "key": "field_669fba74f9f96",
@@ -61,5 +62,8 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1721743996
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797627210
 }

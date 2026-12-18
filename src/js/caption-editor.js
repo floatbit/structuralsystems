@@ -56,7 +56,7 @@ export default class CaptionEditor {
         if (!image) return;
         let indicator = image.querySelector('.ellipses');
         if (!html.trim()) indicator?.remove();
-        else if (!indicator) {
+        else if (!indicator && !image.closest('.block-image-carousel')) {
           indicator = document.createElement('span');
           indicator.className = 'ellipses';
           indicator.setAttribute('aria-hidden', 'true');

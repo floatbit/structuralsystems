@@ -285,6 +285,7 @@ html.home-intro-active #map :is(#Small, #Big) rect.intro-box-solid {
 }
 
 @import 'panel-tools';
+@import 'project-ui';
 
 .panel:has(.project-cover-image[data-cover-visible]) > button.close {
   visibility: hidden;

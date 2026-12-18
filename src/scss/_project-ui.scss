@@ -1,0 +1,53 @@
+// Match the lightweight condensed lettering in the map reference.
+#map .map-button-label {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 300;
+  font-size: 23px;
+  fill: #000;
+  pointer-events: none;
+}
+#map #Small > g[data-box-id]:not([data-permalink]):not([data-post-id]) { opacity: 0.2; }
+#map [data-open-favorites] { cursor: pointer; color: #fff; }
+html.light-mode #map [data-open-favorites] { color: #000; }
+#map [data-open-favorites]:hover, #map [data-open-favorites]:focus { color: theme('colors.yellow'); }
+.panel .panel-tools-logo, .mobile-site-header .panel-tools-logo {
+  width: 168px;
+  @media (min-width: 768px) { width: clamp(189px, 19.8vw, 252px); }
+}
+.panel-image .image { transition: opacity 120ms ease; transform: none; }
+.block-image-carousel .ellipses { display: none; }
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.eyebrow-edit-trigger {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: text;
+  &:hover { color: theme('colors.yellow'); }
+  &:focus-visible { outline: 1px solid theme('colors.yellow'); }
+}
+.eyebrow-editor-dialog input { margin: 12px 0; }
+.favorites-results { overflow: auto; min-height: 0; }
+.panel-favorites .panel-tools-layout > h2 { margin: 16px 0; }
+.block-video {
+  .video-container { position: relative; background: #191919; }
+  video { display: block; width: 100%; accent-color: theme('colors.yellow'); }
+  .video-play-button {
+    position: absolute;
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 24px; border: 0;
+    background: theme('colors.yellow'); color: #000;
+    font: 600 14px theme('fontFamily.sans');
+    cursor: pointer;
+    &:hover { background: #fff; }
+    &:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  }
+  .video-play-icon { width: 0; height: 0; border-top: 22px solid transparent; border-bottom: 22px solid transparent; border-left: 34px solid currentColor; margin-left: 6px; }
+  .is-playing .video-play-button { display: none; }
+  @media (max-width: 767px) {
+    .video-play-button { padding: 14px; gap: 8px; font-size: 12px; }
+    .video-play-icon { border-top-width: 16px; border-bottom-width: 16px; border-left-width: 24px; }
+  }
+}

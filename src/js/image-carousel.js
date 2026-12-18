@@ -13,6 +13,8 @@ export function initImageCarousels(root = document) {
     new Swiper(track, {
       modules: [Navigation, A11y],
       slidesPerView: 'auto',
+      speed: 180,
+      resistanceRatio: 0,
       slidesPerGroup: 1,
       spaceBetween: 16,
       watchOverflow: true,
