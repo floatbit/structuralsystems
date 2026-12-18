@@ -8,7 +8,7 @@ function structural_systems_favorite_projects() {
     if (!$ids) { echo '<p>No favorites yet. Use the star on a project to save it.</p>'; wp_die(); }
     $projects = get_posts(['post_type' => 'project', 'post_status' => 'publish', 'post__in' => $ids, 'orderby' => 'post__in', 'posts_per_page' => -1]);
     echo '<p>' . count($projects) . ' favorite projects</p><ul class="search-projects">';
-    foreach ($projects as $project) get_template_part('parts/project-result', null, ['project_id' => $project->ID, 'ajax_link' => true]);
+    foreach ($projects as $project) get_template_part('parts/project-result', null, ['project_id' => $project->ID, 'ajax_link' => true, 'removable' => true]);
     echo '</ul>';
     wp_die();
 }

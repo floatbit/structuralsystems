@@ -5,6 +5,7 @@
     }
   }
   .details {
+    .project-detail-subterm { padding-left: 10px; }
     @apply my-10;
     @screen md {
       max-width: 80%; 

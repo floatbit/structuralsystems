@@ -5,6 +5,7 @@ export default class Tracker {
   constructor() {
     this.projects = document.querySelectorAll('g[data-content-type="project"]');
     this.initCookies();
+    document.addEventListener('favorites-updated', () => this.updateMap());
     this.observePostIdChange();
     this.updateMap();
     this.setupFavoriteClick();
@@ -85,6 +86,10 @@ export default class Tracker {
   updateMap() {
     const viewedPosts = JSON.parse(Cookies.get('viewed-posts'));
     const favoritedPosts = JSON.parse(Cookies.get('favorited-posts'));
+    document.querySelectorAll('.panel-project .add-favorite').forEach(star => {
+      const postId = star.closest('.panel-project').dataset.postId;
+      star.classList.toggle('is-favorited', favoritedPosts.includes(postId));
+    });
     document.dispatchEvent(new CustomEvent('favorites-changed'));
     this.projects.forEach(project => {
       project.classList.remove('viewed', 'favorited');

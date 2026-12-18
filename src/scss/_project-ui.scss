@@ -29,6 +29,15 @@ input[type='search']::-webkit-search-decoration { -webkit-appearance: none; appe
 }
 .eyebrow-editor-dialog input { margin: 12px 0; }
 .favorites-results { overflow: auto; min-height: 0; }
+.panel-favorites .remove-favorite {
+  margin-top: 10px;
+  padding: 6px 0;
+  font-size: 12px;
+  color: #aaa;
+  cursor: pointer;
+  &:hover { color: theme('colors.yellow'); }
+  &:focus-visible { outline: 1px solid theme('colors.yellow'); outline-offset: 3px; }
+}
 .panel-favorites .panel-tools-layout > h2 { margin: 16px 0; }
 .block-video {
   .video-container { position: relative; background: #191919; }

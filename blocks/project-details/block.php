@@ -46,7 +46,7 @@ if ( ! empty( $block['align'] ) ) {
                 <h6><?php echo esc_html($label); ?></h6>
                 <ul>
                     <?php foreach ($terms as $term): ?>
-                    <li><?php echo esc_html($term->name); ?></li>
+                    <li<?php if (!empty($term->parent)): ?> class="project-detail-subterm"<?php endif; ?>><?php echo esc_html($term->name); ?></li>
                     <?php endforeach; ?>
                 </ul>
             </div>

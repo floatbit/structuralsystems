@@ -120,9 +120,27 @@
     label { display: flex; align-items: center; min-height: 52px; height: 100%; border: 1px dashed #666; padding: 10px; font-size: 13px; cursor: pointer; }
     label:hover { border-color: theme('colors.yellow'); }
     input:checked + label { background: theme('colors.yellow'); color: #000; border-color: theme('colors.yellow'); }
+    &.has-selected-subcategories label {
+      background: #d3d3d3;
+      color: #333;
+      border-color: #d3d3d3;
+      &:hover { border-color: theme('colors.yellow'); }
+    }
     input:focus-visible + label { outline: 2px solid #fff; outline-offset: 2px; }
   }
   .explore-years label { min-height: 80px; font-size: 28px; font-weight: 300; }
+  .explore-subcategories {
+    margin-top: 24px;
+    &[hidden] { display: none; }
+    .checkboxes { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .explore-subcategory-group {
+      margin-bottom: 20px;
+      &[hidden] { display: none; }
+    }
+    h4 { margin: 0 0 10px; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+    @media (max-width: 1023px) { .checkboxes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 767px) { .checkboxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  }
   .explore-legend { margin-top: 28px; font-size: 11px; color: #bbb; span { display: flex; align-items: center; gap: 8px; margin-top: 6px; } span::before { content: ''; width: 20px; height: 12px; border: 1px dashed #666; } span:last-child::before { background: theme('colors.yellow'); border-color: theme('colors.yellow'); } }
   .explore-footer { flex-shrink: 0; border-top: 1px dashed #444; padding-top: 20px; margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .explore-actions { display: flex; gap: 28px; align-items: center; margin: 0; }

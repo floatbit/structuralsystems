@@ -12,14 +12,28 @@ export default class Favorites {
       });
     });
     this.panel.querySelector('.close').addEventListener('click', () => closeModal(this.panel));
+    this.panel.addEventListener('click', event => {
+      const button = event.target.closest('[data-remove-favorite]');
+      if (!button) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const ids = this.readIds().filter(id => id !== button.dataset.removeFavorite);
+      Cookies.set('favorited-posts', JSON.stringify(ids), { sameSite: 'strict', expires: 365000 });
+      document.dispatchEvent(new CustomEvent('favorites-updated'));
+    });
     document.addEventListener('favorites-changed', () => { if (!this.panel.classList.contains('hidden')) this.load(); });
+  }
+  readIds() {
+    try {
+      const stored = JSON.parse(Cookies.get('favorited-posts') || '[]');
+      return Array.isArray(stored) ? stored.map(String) : [];
+    } catch (_) { return []; }
   }
   async load() {
     this.controller?.abort();
     const controller = new AbortController(); this.controller = controller;
     const results = this.panel.querySelector('.favorites-results');
-    let ids = [];
-    try { const stored = JSON.parse(Cookies.get('favorited-posts') || '[]'); if (Array.isArray(stored)) ids = stored; } catch (_) {}
+    const ids = this.readIds();
     if (!ids.length) { results.textContent = 'No favorites yet. Use the star on a project to save it.'; return; }
     results.innerHTML = contentLoader();
     try {

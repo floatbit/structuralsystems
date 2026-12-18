@@ -16,4 +16,7 @@ $eyebrow = get_field('eyebrow', $project_id);
             <span><em>Inspired By</em> <?php echo esc_html(get_the_title($project_id)); ?></span>
         </span>
     </a>
+    <?php if (!empty($args['removable'])): ?>
+    <button type="button" class="remove-favorite" data-remove-favorite="<?php echo esc_attr($project_id); ?>" aria-label="<?php echo esc_attr('Remove ' . get_the_title($project_id) . ' from favorites'); ?>">&times; Remove</button>
+    <?php endif; ?>
 </li>

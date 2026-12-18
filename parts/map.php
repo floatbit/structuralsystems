@@ -4102,7 +4102,7 @@
   <g id="Buttons">
     <g id="ABOUT" transform="translate(-85.75, 0)" data-post-id="32" data-permalink="<?php print get_the_permalink(32);?>" data-content-type="page">
       <rect class="cls-5" x="1488.49" y="14.76" width="96.75" height="31.5"/>
-      <text class="map-button-label" x="1536.865" y="30.510" text-anchor="middle" dominant-baseline="central">ABOUT</text>
+      <text class="map-button-label" x="1536.865" y="30.510" text-anchor="middle" dominant-baseline="alphabetic" dy="0.35em">ABOUT</text>
     </g>
     <g id="FAVORITES" data-open-favorites role="button" tabindex="0" aria-label="Favorites">
       <rect x="1509.74" y="14.76" width="31.5" height="31.5" fill="transparent" stroke="none"/>
@@ -4115,23 +4115,23 @@
     </g>
     <g id="SEARCH" transform="translate(-57.75, 0)" data-open-search>
       <rect class="cls-5" x="1343.53" y="14.76" width="96.75" height="31.5"/>
-      <text class="map-button-label" x="1391.905" y="30.509999999999998" text-anchor="middle" dominant-baseline="central">SEARCH</text>
+      <text class="map-button-label" x="1391.905" y="30.509999999999998" text-anchor="middle" dominant-baseline="alphabetic" dy="0.35em">SEARCH</text>
     </g>
     <g id="EXPLORE" transform="translate(-26.75, 0)" data-open-explore>
       <rect class="cls-5" x="1196.01" y="14.76" width="96.75" height="31.5"/>
-      <text class="map-button-label" x="1244.385" y="30.509999999999998" text-anchor="middle" dominant-baseline="central">EXPLORE</text>
+      <text class="map-button-label" x="1244.385" y="30.509999999999998" text-anchor="middle" dominant-baseline="alphabetic" dy="0.35em">EXPLORE</text>
     </g>
     <g id="EXHIBITIONS" data-post-id="83" data-permalink="<?php print get_the_permalink(83);?>" data-content-type="page">
       <rect class="cls-5" x="896.76" y="743.76" width="247.5" height="31.5"/>
-      <text class="map-button-label" x="1020.510" y="759.510" text-anchor="middle" dominant-baseline="central">EXHIBITIONS</text>
+      <text class="map-button-label" x="1020.510" y="759.510" text-anchor="middle" dominant-baseline="alphabetic" dy="0.35em">EXHIBITIONS</text>
     </g>
     <g id="RECENT_UPDATES" data-post-id="85" data-permalink="<?php print get_the_permalink(85);?>" data-content-type="page">
       <rect class="cls-5" x="645.26" y="343.26" width="260" height="31.5"/>
-      <text class="map-button-label" x="775.260" y="359.010" text-anchor="middle" dominant-baseline="central">RECENT UPDATES</text>
+      <text class="map-button-label" x="775.260" y="359.010" text-anchor="middle" dominant-baseline="alphabetic" dy="0.35em">RECENT UPDATES</text>
     </g>
     <g id="EXHIBITIONS" data-post-id="99" data-permalink="<?php print get_the_permalink(99);?>" data-content-type="page">
       <rect class="cls-5" x="1351.26" y="952.74" width="233.98" height="31.5"/>
-      <text class="map-button-label" x="1468.250" y="968.490" text-anchor="middle" dominant-baseline="central">LINKS</text>
+      <text class="map-button-label" x="1468.250" y="968.490" text-anchor="middle" dominant-baseline="alphabetic" dy="0.35em">LINKS</text>
     </g>
   </g>
 </svg>
